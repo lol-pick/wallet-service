@@ -1,0 +1,33 @@
+version: "2"
+
+run:
+  timeout: 5m
+
+# В v2 «настоящие линтеры» и «форматеры» разделены.
+# Здесь — только проверяющие линтеры.
+linters:
+  default: none
+  enable:
+    - govet
+    - errcheck
+    - staticcheck
+    - unused
+    - ineffassign
+    - misspell
+
+# Форматеры применяются через `golangci-lint fmt` или `--fix`.
+# gci здесь — единственный «import-formatter», чтобы не было пинг-понга
+# с goimports.
+formatters:
+  enable:
+    - gci
+    - gofmt
+  settings:
+    gci:
+      sections:
+        - standard
+        - default
+        - prefix(github.com/lol-pick/wallet-service)
+      custom-order: true
+    gofmt:
+      simplify: true

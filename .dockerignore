@@ -1,0 +1,8 @@
+.git
+.gitignore
+.golangci.yml
+*.md
+README.md
+bin
+.idea
+.vscode

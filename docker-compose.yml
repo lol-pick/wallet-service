@@ -1,0 +1,36 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: wallet-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: wallet
+      POSTGRES_PASSWORD: wallet
+      POSTGRES_DB: wallet
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wallet -d wallet"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+    ports:
+      - "5433:5432"
+
+  app:
+    build: .
+    container_name: wallet-app
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - config.env
+    environment:
+      # Внутри docker-сети POSTGRES_HOST переопределяем на имя сервиса.
+      POSTGRES_HOST: postgres
+    ports:
+      - "8080:8080"
+
+volumes:
+  pgdata:
